@@ -132,8 +132,17 @@
   * {
     @apply border-border outline-ring/50;
   }
+  
+  html {
+    /* Base font size for TV viewing - balanced for content density */
+    font-size: 16px;
+  }
+  
   body {
     @apply bg-background text-foreground;
+    /* Ensure crisp rendering on high-DPI TV screens */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
@@ -147,3 +156,82 @@
     display: none;
   }
 }
+
+/* ============================================
+   Android TV / D-Pad Focus Styles
+   ============================================ */
+
+/* Visible focus ring for D-Pad navigation - TV optimized */
+@layer base {
+  /* Interactive elements get visible focus states */
+  button:focus-visible,
+  a:focus-visible,
+  [role="button"]:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 4px solid var(--primary);
+    outline-offset: 6px;
+    border-radius: var(--radius);
+    box-shadow: 0 0 0 6px oklch(0.65 0.15 160 / 0.2);
+  }
+
+  /* Cards and slide items - more prominent for TV */
+  [data-focusable]:focus-visible {
+    outline: 4px solid var(--primary);
+    outline-offset: 4px;
+    transform: scale(1.03);
+    transition: transform 200ms ease-out, outline 200ms ease-out;
+    box-shadow: 0 0 0 8px oklch(0.65 0.15 160 / 0.15);
+  }
+
+  /* Navigation tabs - larger touch target visual */
+  [role="tab"]:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+    background-color: var(--accent);
+    transform: scale(1.05);
+    transition: transform 150ms ease-out;
+  }
+  
+  /* Ensure no focus ring on mouse click, only D-Pad/keyboard */
+  button:focus:not(:focus-visible),
+  a:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+/* TV-safe margins (5% overscan protection) */
+@layer utilities {
+  .tv-safe {
+    padding: 5vh 5vw;
+  }
+  
+  .tv-safe-x {
+    padding-left: 5vw;
+    padding-right: 5vw;
+  }
+  
+  .tv-safe-y {
+    padding-top: 5vh;
+    padding-bottom: 5vh;
+  }
+  
+  /* TV-optimized minimum touch target sizes (48x48px minimum per Android TV guidelines) */
+  .tv-touch-target {
+    min-width: 3rem;
+    min-height: 3rem;
+  }
+  
+  /* Larger spacing for TV viewing distance */
+  .tv-spacing {
+    @apply space-y-6;
+  }
+  
+  /* Disable touch callouts and text selection on TV */
+  .tv-interaction {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+  }
+}
+

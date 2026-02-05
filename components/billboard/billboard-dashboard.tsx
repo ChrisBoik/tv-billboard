@@ -17,7 +17,6 @@ import { BackgroundLayer } from "./background-layer";
 import { ClockDisplay } from "./clock-display";
 import { QROverlay } from "./qr-overlay";
 import { SlideNavigator } from "./slide-navigator";
-import { PinnedBadges } from "./pinned-badges";
 import {
   BirthdaySlide,
   BulletinSlide,
@@ -35,7 +34,7 @@ const SLIDE_ORDER: SlideType[] = [
   "stocks",
   "forex",
   "news",
-  "video"
+  // "video"
 ];
 
 const SLIDE_DURATIONS: Record<SlideType, number> = {
@@ -56,6 +55,10 @@ export function BillboardDashboard() {
 
   const handleSlideChange = (slide: SlideType) => {
     if (slide === currentSlide) return;
+    // Unfocus any focused element (nav items, buttons) to prevent stale focus rings
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
     setIsTransitioning(true);
     setTimeout(() => {
       setCurrentSlide(slide);
@@ -78,21 +81,22 @@ export function BillboardDashboard() {
     return () => clearTimeout(timeout);
   }, [currentSlide, isPaused]);
 
-  // Keyboard navigation
+  // Keyboard navigation - only for web/desktop
+  // On TV/mobile, use native navigation (tap buttons or D-Pad focus)
   useEffect(() => {
+    // Detect if running in Capacitor (native app)
+    const isNativeApp = typeof window !== 'undefined' &&
+      (window.navigator.userAgent.includes('CapacitorAndroid') ||
+        window.navigator.userAgent.includes('CapacitoriOS'));
+
+    if (isNativeApp) return; // Skip keyboard listeners on native platforms
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === " ") {
         e.preventDefault();
         setIsPaused((p) => !p);
-      } else if (e.key === "ArrowRight") {
-        const currentIndex = SLIDE_ORDER.indexOf(currentSlide);
-        const nextIndex = (currentIndex + 1) % SLIDE_ORDER.length;
-        handleSlideChange(SLIDE_ORDER[nextIndex]);
-      } else if (e.key === "ArrowLeft") {
-        const currentIndex = SLIDE_ORDER.indexOf(currentSlide);
-        const prevIndex = (currentIndex - 1 + SLIDE_ORDER.length) % SLIDE_ORDER.length;
-        handleSlideChange(SLIDE_ORDER[prevIndex]);
       }
+      // Arrow key navigation removed - use button focus + Enter on TV/native
     };
 
     window.addEventListener("keydown", handleKeyDown);
@@ -103,41 +107,41 @@ export function BillboardDashboard() {
     switch (currentSlide) {
       case "birthdays":
         return (
-          <BirthdaySlide 
-            employees={mockEmployees} 
+          <BirthdaySlide
+            employees={mockEmployees}
             slideKey={slideVisitCount}
             pinnedItems={mockPinnedItems}
           />
         );
       case "bulletins":
         return (
-          <BulletinSlide 
-            bulletins={mockBulletins} 
+          <BulletinSlide
+            bulletins={mockBulletins}
             slideKey={slideVisitCount}
             pinnedItems={mockPinnedItems}
           />
         );
       case "stocks":
         return (
-          <StocksSlide 
-            stocks={mockStocks} 
+          <StocksSlide
+            stocks={mockStocks}
             slideKey={slideVisitCount}
             pinnedItems={mockPinnedItems}
           />
         );
       case "forex":
         return (
-          <ForexSlide 
-            forexData={mockForex} 
+          <ForexSlide
+            forexData={mockForex}
             slideKey={slideVisitCount}
             pinnedItems={mockPinnedItems}
           />
         );
       case "news":
         return (
-          <NewsSlide 
-            news={mockNews} 
-            autoScroll 
+          <NewsSlide
+            news={mockNews}
+            autoScroll
             slideKey={slideVisitCount}
             pinnedItems={mockPinnedItems}
           />
@@ -162,38 +166,40 @@ export function BillboardDashboard() {
       {/* Background */}
       <BackgroundLayer images={backgroundImages} intervalMs={120000} blur />
 
-      {/* Header */}
-      <header className="absolute top-0 left-0 right-0 z-40 p-8">
+      {/* Header - Compact single-row layout */}
+      <header className="absolute top-0 left-0 right-0 z-40 px-4 pt-2">
         <div className="flex items-center justify-between">
-          {/* Company Logo/Name */}
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-primary flex items-center justify-center">
-              <span className="text-xl font-bold text-primary-foreground">A</span>
+          {/* Company Logo/Name - compact */}
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+              <span className="text-sm font-bold text-primary-foreground">A</span>
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-foreground">Acme Corp</h1>
-              <p className="text-sm text-muted-foreground">Internal Billboard</p>
+              <h1 className="text-base font-bold text-foreground leading-tight">Acme Corp</h1>
+              <p className="text-[10px] text-muted-foreground">Internal Billboard</p>
             </div>
           </div>
 
-          {/* Navigation */}
-          <SlideNavigator
-            slides={SLIDE_ORDER}
-            currentSlide={currentSlide}
-            onSlideChange={handleSlideChange}
-            intervalMs={SLIDE_DURATIONS[currentSlide]}
-            paused={isPaused}
-          />
+          {/* Navigation row */}
+          <div className="flex justify-center">
+            <SlideNavigator
+              slides={SLIDE_ORDER}
+              currentSlide={currentSlide}
+              onSlideChange={handleSlideChange}
+              intervalMs={SLIDE_DURATIONS[currentSlide]}
+              paused={isPaused}
+            />
+          </div>
 
-          {/* Clock */}
+          {/* Clock - compact */}
           <ClockDisplay />
         </div>
       </header>
 
-      {/* Main Content */}
+      {/* Main Content - compact top padding, bottom clearance for carousel indicator */}
       <main
         className={`
-          h-full pt-28 transition-opacity duration-300
+          h-full pt-16 pb-0 transition-opacity duration-300
           ${isTransitioning ? "opacity-0" : "opacity-100"}
         `}
       >

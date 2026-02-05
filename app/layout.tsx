@@ -36,6 +36,8 @@ export const viewport: Viewport = {
   themeColor: '#1a1a2e',
   width: 'device-width',
   initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
 }
 
 export default function RootLayout({
@@ -44,7 +46,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" style={{ colorScheme: 'dark' }}>
       <body className={`${inter.variable} font-sans antialiased overflow-hidden`}>
         {children}
         <Analytics />

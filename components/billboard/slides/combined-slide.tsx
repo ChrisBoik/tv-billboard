@@ -39,29 +39,29 @@ function BirthdayWidget({ birthdays }: { birthdays: Employee[] }) {
 
   return (
     <div className="h-full flex flex-col">
-      <div className="flex items-center gap-3 mb-4">
-        <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center">
-          <Cake className="w-5 h-5 text-primary" />
+      <div className="flex items-center gap-2 mb-2">
+        <div className="w-7 h-7 rounded-lg bg-primary/20 flex items-center justify-center">
+          <Cake className="w-3.5 h-3.5 text-primary" />
         </div>
-        <h3 className="text-2xl font-bold text-foreground">Birthdays</h3>
+        <h3 className="text-base font-bold text-foreground">Birthdays</h3>
       </div>
 
       {displayBirthdays.length > 0 ? (
-        <div className="space-y-3 flex-1">
+        <div className="space-y-2 flex-1">
           {displayBirthdays.map((emp) => {
             const days = getDaysUntil(emp.birthDate);
             return (
-              <div key={emp.id} className="flex items-center gap-3">
-                <div className={`w-12 h-12 rounded-full flex items-center justify-center font-bold ${
+              <div key={emp.id} className="flex items-center gap-2">
+                <div className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold ${
                   days === 0 ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground"
                 }`}>
                   {getInitials(emp.name)}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-xl font-semibold text-foreground truncate">
+                  <p className="text-sm font-semibold text-foreground truncate">
                     {emp.nickname || emp.name.split(" ")[0]}
                   </p>
-                  <p className={`text-sm ${days === 0 ? "text-primary" : "text-muted-foreground"}`}>
+                  <p className={`text-[10px] ${days === 0 ? "text-primary" : "text-muted-foreground"}`}>
                     {days === 0 ? "Today!" : days === 1 ? "Tomorrow" : `In ${days} days`}
                   </p>
                 </div>
@@ -70,7 +70,7 @@ function BirthdayWidget({ birthdays }: { birthdays: Employee[] }) {
           })}
         </div>
       ) : (
-        <p className="text-muted-foreground text-lg">No upcoming birthdays</p>
+        <p className="text-muted-foreground text-sm">No upcoming birthdays</p>
       )}
     </div>
   );
@@ -84,21 +84,21 @@ function QRActionWidget() {
   );
 }
 
-function NewsWidget({ item, index }: { item: NewsItem; index: number }) {
+function NewsWidget({ item }: { item: NewsItem; index: number }) {
   return (
     <div className="h-full flex flex-col">
-      <div className="flex items-center gap-3 mb-4">
-        <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center">
-          <Newspaper className="w-5 h-5 text-primary" />
+      <div className="flex items-center gap-2 mb-2">
+        <div className="w-7 h-7 rounded-lg bg-primary/20 flex items-center justify-center">
+          <Newspaper className="w-3.5 h-3.5 text-primary" />
         </div>
-        <h3 className="text-2xl font-bold text-foreground">Headlines</h3>
-        <span className="text-sm text-muted-foreground ml-auto">{item.source}</span>
+        <h3 className="text-base font-bold text-foreground">Headlines</h3>
+        <span className="text-[10px] text-muted-foreground ml-auto">{item.source}</span>
       </div>
 
-      <h4 className="text-2xl font-semibold text-foreground leading-tight mb-3 line-clamp-2">
+      <h4 className="text-base font-semibold text-foreground leading-tight mb-2 line-clamp-2">
         {item.headline}
       </h4>
-      <p className="text-lg text-muted-foreground leading-relaxed line-clamp-2 flex-1">
+      <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2 flex-1">
         {item.excerpt}
       </p>
     </div>
@@ -111,29 +111,29 @@ function StocksWidget({ stocks, page }: { stocks: StockData[]; page: number }) {
 
   return (
     <div className="h-full flex flex-col">
-      <div className="flex items-center gap-3 mb-4">
-        <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center">
-          <TrendingUp className="w-5 h-5 text-primary" />
+      <div className="flex items-center gap-2 mb-2">
+        <div className="w-7 h-7 rounded-lg bg-primary/20 flex items-center justify-center">
+          <TrendingUp className="w-3.5 h-3.5 text-primary" />
         </div>
-        <h3 className="text-2xl font-bold text-foreground">Market Watch</h3>
+        <h3 className="text-base font-bold text-foreground">Market Watch</h3>
       </div>
 
-      <div className="grid grid-cols-4 gap-4 flex-1">
+      <div className="grid grid-cols-4 gap-2 flex-1">
         {displayStocks.map((stock) => (
-          <div key={stock.symbol} className="bg-secondary/50 rounded-xl p-4">
-            <div className="flex items-center justify-between mb-1">
-              <span className="text-lg font-bold text-foreground">{stock.symbol}</span>
+          <div key={stock.symbol} className="bg-secondary/50 rounded-lg p-2.5">
+            <div className="flex items-center justify-between mb-0.5">
+              <span className="text-sm font-bold text-foreground">{stock.symbol}</span>
               {stock.change >= 0 ? (
-                <TrendingUp className="w-4 h-4 text-[var(--positive)]" />
+                <TrendingUp className="w-3 h-3 text-[var(--positive)]" />
               ) : (
-                <TrendingDown className="w-4 h-4 text-[var(--negative)]" />
+                <TrendingDown className="w-3 h-3 text-[var(--negative)]" />
               )}
             </div>
-            <div className="text-2xl font-semibold text-foreground tabular-nums">
+            <div className="text-base font-semibold text-foreground tabular-nums">
               {stock.price.toFixed(2)}
             </div>
             <div
-              className={`text-sm tabular-nums ${
+              className={`text-[10px] tabular-nums ${
                 stock.change >= 0 ? "text-[var(--positive)]" : "text-[var(--negative)]"
               }`}
             >
@@ -153,23 +153,23 @@ function ForexWidget({ forex, page }: { forex: ForexData[]; page: number }) {
 
   return (
     <div className="h-full flex flex-col">
-      <div className="flex items-center gap-3 mb-4">
-        <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center">
-          <DollarSign className="w-5 h-5 text-primary" />
+      <div className="flex items-center gap-2 mb-2">
+        <div className="w-7 h-7 rounded-lg bg-primary/20 flex items-center justify-center">
+          <DollarSign className="w-3.5 h-3.5 text-primary" />
         </div>
-        <h3 className="text-2xl font-bold text-foreground">Forex</h3>
+        <h3 className="text-base font-bold text-foreground">Forex</h3>
       </div>
 
-      <div className="space-y-4 flex-1">
+      <div className="space-y-2.5 flex-1">
         {displayForex.map((fx) => (
           <div key={fx.pair} className="flex items-center justify-between">
-            <span className="text-xl font-semibold text-foreground">{fx.pair}</span>
+            <span className="text-base font-semibold text-foreground">{fx.pair}</span>
             <div className="text-right">
-              <div className="text-2xl font-semibold text-foreground tabular-nums">
+              <div className="text-base font-semibold text-foreground tabular-nums">
                 {fx.rate.toFixed(fx.rate < 10 ? 4 : 2)}
               </div>
               <div
-                className={`text-sm tabular-nums ${
+                className={`text-[10px] tabular-nums ${
                   fx.change >= 0 ? "text-[var(--positive)]" : "text-[var(--negative)]"
                 }`}
               >
@@ -209,35 +209,35 @@ export function CombinedSlide({ birthdays, stocks, forex, news }: CombinedSlideP
   ));
 
   return (
-    <div className="h-full grid grid-cols-3 grid-rows-2 gap-6 p-12">
+    <div className="h-full grid grid-cols-3 grid-rows-2 gap-3 p-4 pb-8">
       {/* Left Column - Birthdays/QR Carousel */}
-      <WidgetCarousel 
+      <WidgetCarousel
         intervalMs={12000}
-        className="bg-card/60 backdrop-blur-sm rounded-2xl p-6 border border-border/30"
+        className="bg-card/60 backdrop-blur-sm rounded-xl p-3 border border-border/30"
       >
         {leftCarouselItems}
       </WidgetCarousel>
 
       {/* News - Top Center, spans 2 columns */}
-      <WidgetCarousel 
+      <WidgetCarousel
         intervalMs={10000}
-        className="col-span-2 bg-card/60 backdrop-blur-sm rounded-2xl p-6 border border-border/30"
+        className="col-span-2 bg-card/60 backdrop-blur-sm rounded-xl p-3 border border-border/30"
       >
         {newsCarouselItems}
       </WidgetCarousel>
 
       {/* Stocks - Bottom Left, spans 2 columns */}
-      <WidgetCarousel 
+      <WidgetCarousel
         intervalMs={8000}
-        className="col-span-2 bg-card/60 backdrop-blur-sm rounded-2xl p-6 border border-border/30"
+        className="col-span-2 bg-card/60 backdrop-blur-sm rounded-xl p-3 border border-border/30"
       >
         {stockCarouselItems}
       </WidgetCarousel>
 
       {/* Forex - Bottom Right */}
-      <WidgetCarousel 
+      <WidgetCarousel
         intervalMs={9000}
-        className="bg-card/60 backdrop-blur-sm rounded-2xl p-6 border border-border/30"
+        className="bg-card/60 backdrop-blur-sm rounded-xl p-3 border border-border/30"
       >
         {forexCarouselItems}
       </WidgetCarousel>

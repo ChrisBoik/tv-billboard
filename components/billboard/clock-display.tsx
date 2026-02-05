@@ -33,10 +33,13 @@ export function ClockDisplay() {
 
   return (
     <div className="text-right">
-      <div className="text-5xl font-light tracking-tight text-foreground tabular-nums">
+      <div
+        className="text-2xl font-light tracking-tight text-foreground tabular-nums leading-none"
+        suppressHydrationWarning
+      >
         {formatTime(time)}
       </div>
-      <div className="text-xl text-muted-foreground mt-1">
+      <div className="text-[10px] text-muted-foreground mt-0.5" suppressHydrationWarning>
         {formatDate(time)}
       </div>
     </div>

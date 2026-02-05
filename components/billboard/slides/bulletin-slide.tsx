@@ -2,7 +2,7 @@
 
 import { Megaphone, Bell, Calendar, Users, AlertTriangle } from "lucide-react";
 import type { Bulletin, PinnedItem } from "@/lib/billboard-types";
-import { useAutoScroll } from "@/hooks/use-auto-scroll";
+import { ContentCarousel } from "../content-carousel";
 import { PinnedBadges } from "../pinned-badges";
 
 interface BulletinSlideProps {
@@ -43,26 +43,26 @@ function BulletinCard({ bulletin }: { bulletin: Bulletin }) {
   return (
     <div
       className={`
-        relative p-6 rounded-2xl backdrop-blur-sm border
+        relative p-3 rounded-xl backdrop-blur-sm border
         ${priorityStyles[bulletin.priority]}
       `}
     >
       {bulletin.priority === "urgent" && (
-        <div className="absolute top-4 right-4">
-          <AlertTriangle className="w-6 h-6 text-negative" />
+        <div className="absolute top-2.5 right-2.5">
+          <AlertTriangle className="w-4 h-4 text-negative" />
         </div>
       )}
 
-      <div className="flex items-start gap-4">
+      <div className="flex items-start gap-3">
         {/* Icon */}
         <div
           className={`
-            w-14 h-14 rounded-xl flex items-center justify-center shrink-0
+            w-10 h-10 rounded-lg flex items-center justify-center shrink-0
             ${bulletin.priority === "urgent" ? "bg-negative/20" : "bg-secondary"}
           `}
         >
           <Icon
-            className={`w-7 h-7 ${
+            className={`w-5 h-5 ${
               bulletin.priority === "urgent" ? "text-negative" : "text-foreground"
             }`}
           />
@@ -70,32 +70,34 @@ function BulletinCard({ bulletin }: { bulletin: Bulletin }) {
 
         {/* Content */}
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-3 mb-2">
+          <div className="flex items-center gap-2 mb-1">
             <span
               className={`
-                text-sm font-medium px-3 py-1 rounded-full
-                ${bulletin.priority === "urgent" 
-                  ? "bg-negative/20 text-negative" 
-                  : "bg-secondary text-muted-foreground"
+                text-xs font-medium px-2 py-0.5 rounded-full
+                ${
+                  bulletin.priority === "urgent"
+                    ? "bg-negative/20 text-negative"
+                    : "bg-secondary text-muted-foreground"
                 }
               `}
             >
-              {bulletin.category.charAt(0).toUpperCase() + bulletin.category.slice(1)}
+              {bulletin.category.charAt(0).toUpperCase() +
+                bulletin.category.slice(1)}
             </span>
-            <span className="text-sm text-muted-foreground">
+            <span className="text-xs text-muted-foreground">
               {formatTimeAgo(bulletin.createdAt)}
             </span>
           </div>
 
-          <h3 className="text-2xl font-semibold text-foreground mb-2 line-clamp-1">
+          <h3 className="text-base font-semibold text-foreground mb-1 line-clamp-1">
             {bulletin.title}
           </h3>
 
-          <p className="text-xl text-muted-foreground leading-relaxed line-clamp-2">
+          <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
             {bulletin.content}
           </p>
 
-          <p className="text-lg text-muted-foreground mt-3">
+          <p className="text-xs text-muted-foreground mt-1.5">
             — {bulletin.author}
           </p>
         </div>
@@ -104,7 +106,13 @@ function BulletinCard({ bulletin }: { bulletin: Bulletin }) {
   );
 }
 
-export function BulletinSlide({ bulletins, slideKey, pinnedItems = [] }: BulletinSlideProps) {
+const ITEMS_PER_PAGE = 4;
+
+export function BulletinSlide({
+  bulletins,
+  slideKey: _slideKey,
+  pinnedItems = [],
+}: BulletinSlideProps) {
   // Sort by priority and then by date
   const sortedBulletins = [...bulletins].sort((a, b) => {
     const priorityOrder = { urgent: 0, important: 1, normal: 2 };
@@ -114,51 +122,43 @@ export function BulletinSlide({ bulletins, slideKey, pinnedItems = [] }: Bulleti
     return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
   });
 
-  // Auto-scroll hook - simple continuous scrolling
-  const { containerRef } = useAutoScroll({
-    enabled: sortedBulletins.length > 3,
-    speed: 20,
-    initialDelay: 3000,
-    alternateDirection: true,
-    resetKey: slideKey,
-    slideId: "bulletins",
-  });
+  // Build pages
+  const pages: Bulletin[][] = [];
+  for (let i = 0; i < sortedBulletins.length; i += ITEMS_PER_PAGE) {
+    pages.push(sortedBulletins.slice(i, i + ITEMS_PER_PAGE));
+  }
+
+  const carouselPages = pages.map((page, pageIndex) => (
+    <div key={pageIndex} className="grid grid-cols-2 gap-2">
+      {page.map((bulletin) => (
+        <BulletinCard key={bulletin.id} bulletin={bulletin} />
+      ))}
+    </div>
+  ));
 
   return (
-    <div className="h-full flex flex-col p-12">
-      {/* Header */}
-      <div className="flex items-center gap-4 mb-6">
-        <div className="w-16 h-16 rounded-2xl bg-primary/20 flex items-center justify-center">
-          <Megaphone className="w-8 h-8 text-primary" />
+    <div className="h-full flex flex-col px-4 pt-1 pb-8">
+      {/* Compact Header with inline pinned badges */}
+      <div className="flex items-center gap-2 mb-2">
+        <div className="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center shrink-0">
+          <Megaphone className="w-4.5 h-4.5 text-primary" />
         </div>
-        <div>
-          <h2 className="text-5xl font-bold text-foreground">Company Bulletins</h2>
-          <p className="text-2xl text-muted-foreground mt-1">
+        <div className="flex-1">
+          <h2 className="text-2xl font-bold text-foreground leading-tight">
+            Company Bulletins
+          </h2>
+          <p className="text-sm text-muted-foreground">
             Latest announcements and updates
           </p>
         </div>
+        {pinnedItems.length > 0 && <PinnedBadges items={pinnedItems} />}
       </div>
-      
-      {/* Pinned badges underneath header */}
-      {pinnedItems.length > 0 && (
-        <div className="flex justify-center mb-6">
-          <PinnedBadges items={pinnedItems} />
-        </div>
-      )}
 
-      {/* Content with auto-scroll */}
-      <div 
-        ref={containerRef}
-        className="flex-1 overflow-y-auto overflow-x-hidden scrollbar-hide"
-      >
-        <div className="grid gap-5">
-          {sortedBulletins.map((bulletin) => (
-            <BulletinCard 
-              key={bulletin.id} 
-              bulletin={bulletin}
-            />
-          ))}
-        </div>
+      {/* Carousel content */}
+      <div className="flex-1 min-h-0">
+        <ContentCarousel intervalMs={14000} className="h-full">
+          {carouselPages}
+        </ContentCarousel>
       </div>
     </div>
   );

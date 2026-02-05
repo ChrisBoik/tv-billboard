@@ -28,8 +28,8 @@ export function useAutoScroll({
   slideId = "default",
 }: UseAutoScrollOptions = {}) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const animationFrameRef = useRef<number>();
-  const lastTimestampRef = useRef<number>();
+  const animationFrameRef = useRef<number>(undefined);
+  const lastTimestampRef = useRef<number>(undefined);
   const hasStartedRef = useRef(false);
   const visitCountRef = useRef(0);
   

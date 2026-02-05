@@ -11,12 +11,12 @@ interface QROverlayProps {
 // Position mapping per slide - places QR in whitespace areas
 const slidePositions: Record<SlideType, { className: string; compact: boolean }> = {
   combined: { className: "hidden", compact: false }, // Hidden - QR embedded in widget carousel
-  birthdays: { className: "top-28 right-8", compact: false },
-  bulletins: { className: "top-28 right-8", compact: false },
-  stocks: { className: "bottom-8 left-8", compact: true },
-  forex: { className: "bottom-8 left-8", compact: true },
-  news: { className: "top-28 right-8", compact: false },
-  video: { className: "bottom-8 right-8", compact: true },
+  birthdays: { className: "top-24 right-6", compact: true },
+  bulletins: { className: "top-24 right-6", compact: true },
+  stocks: { className: "bottom-4 left-6", compact: true },
+  forex: { className: "bottom-4 left-6", compact: true },
+  news: { className: "top-24 right-6", compact: true },
+  video: { className: "bottom-4 right-6", compact: true },
 };
 
 export function QROverlay({ currentSlide, hideOnSlides = ["combined"] }: QROverlayProps) {

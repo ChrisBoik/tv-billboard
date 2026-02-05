@@ -33,7 +33,7 @@ export default function BirthdaysPage() {
         <BirthdaySlide employees={mockEmployees} />
       </main>
 
-      <QROverlay position="bottom-right" />
+      <QROverlay currentSlide="birthdays" />
     </div>
   );
 }

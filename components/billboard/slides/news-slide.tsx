@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import { Newspaper, ExternalLink, Clock, QrCode } from "lucide-react";
 import type { NewsItem, PinnedItem } from "@/lib/billboard-types";
 import { PinnedBadges } from "../pinned-badges";
@@ -34,29 +34,24 @@ function NewsCard({
   return (
     <div
       className={`
-        bg-card/60 backdrop-blur-sm rounded-2xl border border-border/30 overflow-hidden
-        ${featured ? "p-8" : "p-5"}
+        bg-card/60 backdrop-blur-sm rounded-xl border border-border/30 overflow-hidden
+        ${featured ? "p-5" : "p-3"}
       `}
     >
-      <div className="flex items-start gap-3 mb-3">
-        <span
-          className={`
-            px-3 py-1 rounded-full text-sm font-medium
-            bg-primary/20 text-primary
-          `}
-        >
+      <div className="flex items-start gap-2 mb-2">
+        <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-primary/20 text-primary">
           {item.category}
         </span>
-        <div className="flex items-center gap-1 text-muted-foreground text-sm ml-auto">
-          <Clock className="w-4 h-4" />
+        <div className="flex items-center gap-1 text-muted-foreground text-xs ml-auto">
+          <Clock className="w-3 h-3" />
           {formatTimeAgo(item.publishedAt)}
         </div>
       </div>
 
       <h3
         className={`
-          font-semibold text-foreground leading-tight mb-3
-          ${featured ? "text-4xl" : "text-2xl"}
+          font-semibold text-foreground leading-tight mb-2
+          ${featured ? "text-2xl" : "text-base"}
         `}
       >
         {item.headline}
@@ -65,21 +60,21 @@ function NewsCard({
       <p
         className={`
           text-muted-foreground leading-relaxed
-          ${featured ? "text-xl line-clamp-4" : "text-lg line-clamp-2"}
+          ${featured ? "text-base line-clamp-4" : "text-sm line-clamp-2"}
         `}
       >
         {item.excerpt}
       </p>
 
-      <div className="flex items-center justify-between mt-4 pt-4 border-t border-border/30">
-        <div className="flex items-center gap-2">
-          <Newspaper className="w-4 h-4 text-muted-foreground" />
-          <span className="text-muted-foreground">{item.source}</span>
+      <div className="flex items-center justify-between mt-2.5 pt-2.5 border-t border-border/30">
+        <div className="flex items-center gap-1.5">
+          <Newspaper className="w-3 h-3 text-muted-foreground" />
+          <span className="text-xs text-muted-foreground">{item.source}</span>
         </div>
         {item.sourceUrl && (
-          <div className="flex items-center gap-2 text-primary">
-            <QrCode className="w-4 h-4" />
-            <span className="text-sm">Scan for full story</span>
+          <div className="flex items-center gap-1.5 text-primary">
+            <QrCode className="w-3 h-3" />
+            <span className="text-[10px]">Scan for full story</span>
           </div>
         )}
       </div>
@@ -97,8 +92,8 @@ function AutoScrollingNews({ news }: { news: NewsItem[] }) {
       setTimeout(() => {
         setCurrentIndex((prev) => (prev + 1) % news.length);
         setIsTransitioning(false);
-      }, 500);
-    }, 8000); // Change every 8 seconds
+      }, 300);
+    }, 8000);
 
     return () => clearInterval(interval);
   }, [news.length]);
@@ -109,50 +104,54 @@ function AutoScrollingNews({ news }: { news: NewsItem[] }) {
     <div className="flex-1 flex flex-col">
       <div
         className={`
-          flex-1 transition-opacity duration-500
+          flex-1 transition-opacity duration-300
           ${isTransitioning ? "opacity-0" : "opacity-100"}
         `}
       >
-        <div className="bg-card/60 backdrop-blur-sm rounded-2xl border border-border/30 p-10 h-full flex flex-col">
-          <div className="flex items-start gap-3 mb-4">
-            <span className="px-4 py-1.5 rounded-full text-lg font-medium bg-primary/20 text-primary">
+        <div className="bg-card/60 backdrop-blur-sm rounded-xl border border-border/30 p-6 h-full flex flex-col">
+          <div className="flex items-start gap-2 mb-3">
+            <span className="px-3 py-1 rounded-full text-sm font-medium bg-primary/20 text-primary">
               {currentNews.category}
             </span>
             <div className="flex items-center gap-1 text-muted-foreground ml-auto">
-              <Clock className="w-5 h-5" />
-              <span className="text-lg">{formatTimeAgo(currentNews.publishedAt)}</span>
+              <Clock className="w-4 h-4" />
+              <span className="text-sm">
+                {formatTimeAgo(currentNews.publishedAt)}
+              </span>
             </div>
           </div>
 
-          <h3 className="text-5xl font-semibold text-foreground leading-tight mb-6">
+          <h3 className="text-3xl font-semibold text-foreground leading-tight mb-4">
             {currentNews.headline}
           </h3>
 
-          <p className="text-2xl text-muted-foreground leading-relaxed flex-1">
+          <p className="text-lg text-muted-foreground leading-relaxed flex-1">
             {currentNews.excerpt}
           </p>
 
-          <div className="flex items-center justify-between mt-6 pt-6 border-t border-border/30">
-            <div className="flex items-center gap-2">
-              <Newspaper className="w-5 h-5 text-muted-foreground" />
-              <span className="text-xl text-muted-foreground">{currentNews.source}</span>
+          <div className="flex items-center justify-between mt-4 pt-4 border-t border-border/30">
+            <div className="flex items-center gap-1.5">
+              <Newspaper className="w-4 h-4 text-muted-foreground" />
+              <span className="text-base text-muted-foreground">
+                {currentNews.source}
+              </span>
             </div>
-            <div className="flex items-center gap-2 text-primary">
-              <ExternalLink className="w-5 h-5" />
-              <span>Read full story</span>
+            <div className="flex items-center gap-1.5 text-primary">
+              <ExternalLink className="w-4 h-4" />
+              <span className="text-sm">Read full story</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Progress indicators */}
-      <div className="flex justify-center gap-2 mt-6">
+      {/* Fixed bottom progress indicators */}
+      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 bg-card/70 backdrop-blur-sm rounded-full px-3 py-1.5">
         {news.map((_, index) => (
           <div
             key={index}
             className={`
               h-1.5 rounded-full transition-all duration-300
-              ${index === currentIndex ? "w-8 bg-primary" : "w-2 bg-muted"}
+              ${index === currentIndex ? "w-6 bg-primary" : "w-2 bg-foreground/20"}
             `}
           />
         ))}
@@ -161,29 +160,30 @@ function AutoScrollingNews({ news }: { news: NewsItem[] }) {
   );
 }
 
-export function NewsSlide({ news, autoScroll = false, slideKey, pinnedItems = [] }: NewsSlideProps) {
+export function NewsSlide({
+  news,
+  autoScroll = false,
+  slideKey,
+  pinnedItems = [],
+}: NewsSlideProps) {
   if (autoScroll) {
     return (
-      <div className="h-full flex flex-col p-12">
-        {/* Header */}
-        <div className="flex items-center gap-4 mb-6">
-          <div className="w-16 h-16 rounded-2xl bg-primary/20 flex items-center justify-center">
-            <Newspaper className="w-8 h-8 text-primary" />
+      <div className="h-full flex flex-col px-4 pt-1 pb-8">
+        {/* Compact Header with inline pinned badges */}
+        <div className="flex items-center gap-2 mb-2">
+          <div className="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center shrink-0">
+            <Newspaper className="w-4.5 h-4.5 text-primary" />
           </div>
-          <div>
-            <h2 className="text-5xl font-bold text-foreground">News Headlines</h2>
-            <p className="text-2xl text-muted-foreground mt-1">
+          <div className="flex-1">
+            <h2 className="text-2xl font-bold text-foreground leading-tight">
+              News Headlines
+            </h2>
+            <p className="text-sm text-muted-foreground">
               Stay informed with the latest updates
             </p>
           </div>
+          {pinnedItems.length > 0 && <PinnedBadges items={pinnedItems} />}
         </div>
-        
-        {/* Pinned badges underneath header */}
-        {pinnedItems.length > 0 && (
-          <div className="flex justify-center mb-6">
-            <PinnedBadges items={pinnedItems} />
-          </div>
-        )}
 
         <AutoScrollingNews news={news} key={slideKey} />
       </div>
@@ -192,29 +192,25 @@ export function NewsSlide({ news, autoScroll = false, slideKey, pinnedItems = []
 
   // Grid layout for multiple news items
   return (
-    <div className="h-full flex flex-col p-12">
-      {/* Header */}
-      <div className="flex items-center gap-4 mb-6">
-        <div className="w-16 h-16 rounded-2xl bg-primary/20 flex items-center justify-center">
-          <Newspaper className="w-8 h-8 text-primary" />
+    <div className="h-full flex flex-col px-4 pt-1 pb-8">
+      {/* Compact Header with inline pinned badges */}
+      <div className="flex items-center gap-2 mb-2">
+        <div className="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center shrink-0">
+          <Newspaper className="w-4.5 h-4.5 text-primary" />
         </div>
-        <div>
-          <h2 className="text-5xl font-bold text-foreground">News Headlines</h2>
-          <p className="text-2xl text-muted-foreground mt-1">
+        <div className="flex-1">
+          <h2 className="text-2xl font-bold text-foreground leading-tight">
+            News Headlines
+          </h2>
+          <p className="text-sm text-muted-foreground">
             Stay informed with the latest updates
           </p>
         </div>
+        {pinnedItems.length > 0 && <PinnedBadges items={pinnedItems} />}
       </div>
-      
-      {/* Pinned badges underneath header */}
-      {pinnedItems.length > 0 && (
-        <div className="flex justify-center mb-6">
-          <PinnedBadges items={pinnedItems} />
-        </div>
-      )}
 
       {/* Content */}
-      <div className="flex-1 grid grid-cols-2 gap-6 overflow-hidden">
+      <div className="flex-1 grid grid-cols-2 gap-3 overflow-hidden">
         {/* Featured news */}
         <div className="row-span-2">
           <NewsCard item={news[0]} featured />

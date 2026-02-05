@@ -33,7 +33,7 @@ export default function BulletinsPage() {
         <BulletinSlide bulletins={mockBulletins} />
       </main>
 
-      <QROverlay position="bottom-right" />
+      <QROverlay currentSlide="bulletins" />
     </div>
   );
 }

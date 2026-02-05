@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+    TV Banner placeholder (320x180dp for Android TV home screen)
+    Replace with actual PNG banner: res/drawable-xhdpi/tv_banner.png (320x180px)
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Background -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#1a1a2e" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+    
+    <!-- Accent bar at bottom -->
+    <item
+        android:bottom="0dp"
+        android:left="0dp"
+        android:right="0dp"
+        android:top="160dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#4ade80" />
+            <corners
+                android:bottomLeftRadius="8dp"
+                android:bottomRightRadius="8dp" />
+        </shape>
+    </item>
+</layer-list>
